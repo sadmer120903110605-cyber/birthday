@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Cairo', sans-serif;
+    color: white;
+    text-align: center;
+    background-image: url("night-sky.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+body::before {
+    content:"";
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: -1;
+}
+
+.container { 
+    display: none;
+    position: absolute;
+    top:50%;
+    left:50%;
+    transform: translate(-50%,-50%);
+    width: 90%;
+}
+
+#count {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #f6e58d;
+    text-shadow: 2px 2px 8px #000;
+}
+
+#message {
+    font-size: 32px;
+    margin-top: 30px;
+    display: none;
+    animation: fadeIn 2s ease-in-out;
+}
+
+.buttons {
+    margin-top: 25px;
+    display: none;
+}
+
+.btn {
+    background: #ff6b81;
+    padding: 15px 30px;
+    margin: 10px;
+    border: none;
+    border-radius: 40px;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #ff4757;
+    transform: scale(1.1);
+}
+
+@keyframes fadeIn {
+    from {opacity:0;}
+    to {opacity:1;}
+}
+
+.heart-beat {
+    display: inline-block;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.heart {
+    position: fixed;
+    top: -10px;
+    font-size: 20px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to { transform: translateY(100vh); opacity:0; }
+}
+
+#startBtn {
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    padding:20px 40px;
+    font-size:20px;
+    border:none;
+    border-radius:30px;
+    background:#ff6b81;
+    color:white;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<button id="startBtn">اضغطي هنا ياحبيبتي 🙈💖</button>
+
+<div class="container">
+    <div id="count">من <span id="year">2006</span> إلى <span id="currentYear">2026</span></div>
+    <div id="message"></div>
+    <div class="buttons">
+        <a href="arabic.html" class="btn">عربي</a>
+        <a href="english.html" class="btn">انجليزي</a>
+    </div>
+</div>
+
+<audio id="fireSound" src="Fireworks.mp3"></audio>
+<audio id="happySound" src="loveSound.mp3"></audio>
+
+<script>
+document.getElementById("startBtn").addEventListener("click", function(){
+    this.style.display = "none";
+    document.querySelector(".container").style.display = "block";
+
+    const targetDate = new Date("2006-02-18T00:00:00");
+    let startYear = 2006;
+    let displayYear = document.getElementById("year");
+    let countDiv = document.getElementById("count");
+    let messageDiv = document.getElementById("message");
+    let buttonsDiv = document.querySelector(".buttons");
+
+    let interval = setInterval(() => {
+        if(startYear <= 2026){
+            displayYear.textContent = startYear;
+            startYear++;
+        } else {
+            clearInterval(interval);
+
+            countDiv.innerHTML = `
+                ❤️ في مثل هذا اليوم ولدت أجمل فتاة في الدنيا في<br>
+                <span style="font-size:40px; color:#ffdd59;">
+                    12 / 03 / 2006
+                </span>
+            `;
+
+            startFireworks();
+            document.getElementById("fireSound").play();
+
+            setTimeout(() => {
+                countDiv.style.display = "none";
+                messageDiv.style.display = "block";
+                buttonsDiv.style.display = "block";
+
+                let age = 2026 - targetDate.getFullYear();
+
+                messageDiv.innerHTML = `
+                    🎉 Happy Birthday My Love 🎉<br><br>
+                    ❤️ كل عام وأنتِ أجمل صدفة في حياتي <br><br>
+                    🎂❤️
+                    <span class="heart-beat" style="font-size:40px; color:#ff6b81;">
+                        ${age} سنة
+                    </span>
+                    لقد اكملتي
+                `;
+                document.getElementById("happySound").play();
+                startHearts();
+            }, 3000);
+        }
+    }, 300);
+
+    function startFireworks(){
+        for(let i=0;i<30;i++){
+            let spark = document.createElement("div");
+            spark.style.position="fixed";
+            spark.style.width="6px";
+            spark.style.height="6px";
+            spark.style.background="gold";
+            spark.style.borderRadius="50%";
+            spark.style.left="50%";
+            spark.style.top="50%";
+            spark.style.zIndex="9999";
+
+            let angle = Math.random()*2*Math.PI;
+            let distance = Math.random()*200;
+
+            spark.animate([
+                {transform:"translate(0,0)", opacity:1},
+                {transform:`translate(${Math.cos(angle)*distance}px, ${Math.sin(angle)*distance}px)`, opacity:0}
+            ], {duration:1000, easing:"ease-out"});
+
+            document.body.appendChild(spark);
+            setTimeout(()=>spark.remove(), 1000);
+        }
+    }
+
+    function startHearts(){
+        setInterval(()=>{
+            let heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "💖";
+            heart.style.left = Math.random()*100+"vw";
+            heart.style.animationDuration = (Math.random()*3+2)+"s";
+            heart.style.fontSize = (Math.random()*20+15)+"px";
+            document.body.appendChild(heart);
+            setTimeout(()=>heart.remove(),5000);
+        },300);
+    }
+});
+</script>
+
+</body>
+</html>

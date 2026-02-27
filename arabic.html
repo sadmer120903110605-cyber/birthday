@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المعرض ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{
+    margin:0;
+    font-family:'Cairo',sans-serif;
+    background: linear-gradient(to bottom, #0b0c2b, #1a1a2e);
+    color:white;
+    display:flex;
+    justify-content:center;  /* يوسّط container أفقياً */
+    align-items:center;      /* يوسّط container عموديًا */
+    height:100vh;
+}
+
+.container{
+    width:600px;       /* عرض ثابت للنص لتنسيق الأسطر */
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+/* ✨ typing effect */
+.typing{
+    font-size:24px;
+    line-height:2;
+    text-align:right;      /* مناسب للغة العربية */
+    white-space: pre-wrap; /* يسمح بالأسطر الجديدة */
+    word-wrap: break-word;
+}
+
+.typing::after {
+    content: '|';
+    color: #ff6b81;
+    animation: blink 0.7s infinite;
+    display:inline-block;
+    margin-left:2px;
+}
+
+@keyframes blink{
+    0%,50%,100% {opacity:1;}
+    25%,75% {opacity:0;}
+}
+
+/* 🌹 الوردة المتحركة */
+.rose{
+    margin-top:20px;
+    font-size:50px;
+    animation:roseUp 1s ease-in-out infinite alternate;
+}
+
+@keyframes roseUp{
+    0%{transform: translateY(0);}
+    100%{transform: translateY(-10px);}
+}
+
+/* زر النسخة الأخرى */
+.button{
+    margin-top:20px;
+    padding:12px 30px;
+    background:#ff6b81;
+    border:none;
+    border-radius:30px;
+    font-size:20px;
+    color:white;
+    cursor:pointer;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.button:hover{
+    background:#ff4757;
+    transform: scale(1.1);
+}
+</style>
+</head>
+<body>
+
+<audio id="romanticAudio" src="romantic.mp3" autoplay loop></audio>
+
+<div class="container">
+    <div id="text" class="typing"></div>
+    <div class="rose">🌹</div>
+    <a href="english.html" class="button">Go to English version</a>
+</div>
+
+<script>
+// النص العربي الذي يظهر تدريجياً
+const textContent = `عيد ميلاد سعيد لأجمل إنسانة عرفتها في حياتي.
+في هذا اليوم المميز، أريدك أن تعرفي كم أنتِ عظيمة في نظري. جمالك ليس فقط في ملامحك، بل في قلبك الطيب، في حنانك، في طريقة كلامك، وفي اهتمامك بالآخرين. وجودك وحده يزرع الطمأنينة في قلبي.
+كل سنة تكبرين فيها سنة، تكبر مكانتك في قلبي أكثر. أنتِ مصدر إلهام لي، تدفعينني لأن أكون أفضل، وأن أعمل بجد، وأن أبني مستقبلاً يليق بك. أحب فيكِ رقتك، وقوتك، وهدوءك، وكل تفاصيلك التي تجعل منك إنسانة لا تُعوض.
+أشعر أحيانًا وكأنني أتنافس مع الأيام، أريد أن أسرع بها حتى أصل إلى اللحظة التي أستطيع فيها أن أتقدم لكِ بكل فخر، وأطلب يدك، وأبدأ معك حياة قائمة على الاحترام، والمودة، والدعم المتبادل.
+أسأل الله أن يجعل سنتك الجديدة مليئة بالفرح، وأن يحقق لكِ كل أحلامك، وأن أكون جزءًا جميلًا من مستقبلك كما أنتِ أجمل جزء في أيامي.
+عيد ميلاد سعيد يا أغلى هدية في حياتي.`;
+
+const textElement = document.getElementById("text");
+let index = 0;
+
+function typeWriter(){
+    if(index < textContent.length){
+        textElement.innerHTML += textContent.charAt(index);
+        index++;
+        setTimeout(typeWriter, 50); // سرعة الكتابة
+    }
+}
+
+typeWriter();
+</script>
+
+</body>
+</html>

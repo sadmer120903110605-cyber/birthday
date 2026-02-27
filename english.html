@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{
+    margin:0;
+    font-family:'Roboto',sans-serif;
+    background: linear-gradient(to bottom, #0b0c2b, #1a1a2e);
+    color:white;
+    display:flex;
+    justify-content:center;  /* يوسّط container أفقياً */
+    align-items:center;      /* يوسّط container عموديًا */
+    height:100vh;
+}
+
+.container{
+    width:600px;      /* عرض ثابت للنص لتنسيق الأسطر */
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.typing{
+    font-family: 'Poppins', sans-serif;
+    font-size:24px;
+    line-height:2;
+    white-space: pre-wrap;
+    text-align:left;
+}
+
+.typing::after {
+    content: '|';
+    color: #ff6b81;
+    animation: blink 0.7s infinite;
+    display:inline-block;
+    margin-left:2px;
+}
+
+@keyframes blink{
+    0%,50%,100% {opacity:1;}
+    25%,75% {opacity:0;}
+}
+
+.rose{
+    margin-top:20px;
+    font-size:50px;
+    animation:roseUp 1s ease-in-out infinite alternate;
+}
+
+@keyframes roseUp{
+    0%{transform: translateY(0);}
+    100%{transform: translateY(-10px);}
+}
+
+.button{
+    margin-top:20px;
+    padding:12px 30px;
+    background:#ff6b81;
+    border:none;
+    border-radius:30px;
+    font-size:20px;
+    color:white;
+    cursor:pointer;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.button:hover{
+    background:#ff4757;
+    transform: scale(1.1);
+}
+</style>
+</head>
+<body>
+
+<audio id="romanticAudio" src="romantic.mp3" autoplay loop></audio>
+
+<div class="container">
+    <div id="text" class="typing"></div>
+    <div class="rose">🌹</div>
+    <a href="arabic.html" class="button">Go to Arabic version</a>
+</div>
+
+<script>
+// النص الإنجليزي الذي يظهر تدريجيًا
+const textContent = `Happy Birthday to the most beautiful soul I know.
+On this special day, I just want you to realize how truly extraordinary you are. Your kindness, your warmth, and the gentle way you care about others make the world brighter. Your smile has a way of turning ordinary moments into something unforgettable.
+Every year that passes is not just a celebration of your life, but a reminder to me of how grateful I am that you exist. I admire your strength, your heart, and the calm beauty that surrounds you. You inspire me to become better, to work harder, and to build a future worthy of you.
+I find myself racing against time, not because I fear it, but because I dream of the day I can take your hand with pride and promise you a lifetime of respect, loyalty, and love. You are not just someone I care about—you are someone I hope to build my future with.
+May this year bring you happiness equal to the happiness you bring into my life. Happy Birthday. You deserve the world and more.`;
+
+const textElement = document.getElementById("text");
+let index = 0;
+
+function typeWriter(){
+    if(index < textContent.length){
+        textElement.innerHTML += textContent.charAt(index);
+        index++;
+        setTimeout(typeWriter, 50); // سرعة الكتابة
+    }
+}
+
+typeWriter();
+</script>
+
+</body>
+</html>
